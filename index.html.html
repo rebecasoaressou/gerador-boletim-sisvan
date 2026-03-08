@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Boletim SISVAN</title>
+
+<style>
+
+body{
+font-family:Arial, Helvetica, sans-serif;
+background:#e5e7eb;
+padding:40px;
+}
+
+.toolbar{
+background:white;
+padding:10px;
+border-radius:6px;
+box-shadow:0 2px 6px rgba(0,0,0,0.08);
+margin-bottom:20px;
+}
+
+.toolbar button{
+margin-right:6px;
+padding:6px 10px;
+border:1px solid #cbd5e1;
+background:#f8fafc;
+cursor:pointer;
+}
+
+.page{
+width:21cm;
+min-height:29.7cm;
+background:white;
+margin:auto;
+padding:2cm;
+box-shadow:0 0 10px rgba(0,0,0,0.08);
+margin-bottom:40px;
+}
+
+.page-break{
+page-break-before:always;
+}
+
+.header{
+display:flex;
+align-items:center;
+border-bottom:3px solid #1f3a8a;
+padding-bottom:10px;
+margin-bottom:20px;
+}
+
+.logo img{
+max-height:70px;
+}
+
+.titleHeader{
+margin-left:15px;
+}
+
+.titleHeader h1{
+font-size:18px;
+margin:0;
+color:#1f3a8a;
+}
+
+.titleHeader h2{
+font-size:14px;
+margin:2px 0;
+color:#334155;
+font-weight:normal;
+}
+
+.tema{
+font-size:20px;
+font-weight:bold;
+color:#111827;
+margin-top:10px;
+}
+
+h3{
+color:#1f3a8a;
+margin-top:25px;
+}
+
+.box{
+background:#f8fafc;
+padding:12px;
+border-left:4px solid #2563eb;
+margin-top:8px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.imageBox{
+margin-top:15px;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+.imageBox img{
+max-width:100%;
+max-height:420px;
+object-fit:contain;
+}
+
+.slider{
+width:60%;
+margin-top:8px;
+}
+
+.footer{
+margin-top:30px;
+font-size:12px;
+display:flex;
+justify-content:space-between;
+color:#475569;
+border-top:1px solid #e2e8f0;
+padding-top:8px;
+}
+
+.tituloImagem{
+font-weight:bold;
+margin-top:10px;
+}
+
+@media print{
+
+.toolbar,input{
+display:none;
+}
+
+body{
+background:white;
+}
+
+.page{
+box-shadow:none;
+margin:0;
+}
+
+}
+
+</style>
+
+<script>
+
+function format(cmd){
+document.execCommand(cmd,false,null)
+}
+
+function loadImage(event,id){
+let img=document.getElementById(id)
+img.src=URL.createObjectURL(event.target.files[0])
+}
+
+function resizeImage(slider,id){
+let img=document.getElementById(id)
+img.style.transform="scale("+slider.value+")"
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="toolbar">
+
+<button onclick="document.execCommand('undo')">↶ Desfazer</button>
+<button onclick="document.execCommand('redo')">↷ Refazer</button>
+
+<button onclick="format('bold')"><b>B</b></button>
+<button onclick="format('italic')"><i>I</i></button>
+
+<button onclick="format('insertUnorderedList')">• Lista</button>
+<button onclick="format('insertOrderedList')">1. Lista</button>
+
+<button onclick="window.print()">📄 Imprimir / PDF</button>
+
+</div>
+
+<div class="page">
+
+<div class="header">
+
+<div class="logo">
+<input type="file" accept="image/*" onchange="loadImage(event,'logo')">
+<img id="logo">
+</div>
+
+<div class="titleHeader">
+<h1>BOLETIM DE VIGILÂNCIA ALIMENTAR E NUTRICIONAL</h1>
+<h2>Sistema de Vigilância Alimentar e Nutricional – SISVAN</h2>
+</div>
+
+</div>
+
+<div contenteditable class="tema">
+Tema: escreva o indicador analisado
+</div>
+
+<p contenteditable><b>Local / Abrangência:</b> município, estado, região ou Brasil</p>
+
+<p contenteditable><b>Período:</b> escreva o período analisado</p>
+
+<p contenteditable><b>Elaboração:</b> escreva instituição ou equipe responsável</p>
+
+<h3>Descrição do Indicador</h3>
+
+<div class="box" contenteditable>
+Descreva aqui o indicador analisado.
+</div>
+
+<div class="grid">
+
+<div>
+<h3>O que o indicador mede?</h3>
+<div class="box" contenteditable>
+Explique aqui o que o marcador mede.
+</div>
+</div>
+
+<div>
+<h3>Por que é relevante?</h3>
+<div class="box" contenteditable>
+Explique a importância epidemiológica.
+</div>
+</div>
+
+</div>
+
+<h3 contenteditable>Tabela</h3>
+
+<div contenteditable class="tituloImagem">
+Título da tabela
+</div>
+
+<div class="imageBox">
+
+<input type="file" accept="image/*"
+onchange="loadImage(event,'tabela')">
+
+<img id="tabela">
+
+<input class="slider" type="range" min="0.5" max="2" step="0.1" value="1"
+oninput="resizeImage(this,'tabela')">
+
+</div>
+
+<div class="footer">
+<span>Página 1</span>
+<span>SISVAN</span>
+</div>
+
+</div>
+
+<div class="page page-break">
+
+<h3 contenteditable>Gráfico</h3>
+
+<div contenteditable class="tituloImagem">
+Título do gráfico
+</div>
+
+<div class="imageBox">
+
+<input type="file" accept="image/*"
+onchange="loadImage(event,'grafico')">
+
+<img id="grafico">
+
+<input class="slider" type="range" min="0.5" max="2" step="0.1" value="1"
+oninput="resizeImage(this,'grafico')">
+
+</div>
+
+<h3>Análise Epidemiológica</h3>
+
+<div class="box" contenteditable>
+Escreva a análise dos dados observados.
+</div>
+
+<h3>Implicações</h3>
+
+<div class="box" contenteditable>
+Escreva aqui as implicações para políticas, gestão ou saúde pública.
+</div>
+
+<div class="footer">
+<span>Página 2</span>
+<span>Vigilância Alimentar e Nutricional</span>
+</div>
+
+</div>
+
+</body>
+</html>
